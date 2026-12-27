@@ -39,6 +39,13 @@ Las semillas de los 50 niveles están en `src/campaign.ts`. Para cambiarlas, abr
 - **Copiar semilla** copia la línea del nivel en juego para pegarla en `campaign.ts`.
 - **Copiar campaña** vuelve a elegir las 50 semillas y copia el objeto entero.
 
+## Privacidad
+
+El texto para los jugadores está en `public/legal.html`. Si cambia lo que se guarda o se envía, hay que actualizarlo, con su fecha.
+
+- El progreso se guarda solo en el navegador (`localStorage`).
+- [LibreCounter](https://librecounter.org) cuenta las visitas y las partidas empezadas, sin cookies.
+
 ## Licencia
 
 Código con licencia [MIT](LICENSE). Los modelos y sonidos son CC0; ver [CREDITS.md](CREDITS.md).

@@ -44,7 +44,7 @@ export interface HomeScreen {
   render(save: SaveData): void;
 }
 
-/** The title, the balance, «Jugar · Nivel N» with the picker for playing free or against the clock, the shop and the settings; the saved level shows behind it. */
+/** The title, the balance, «Jugar · Nivel N» with the picker for playing free or against the clock, the shop, the settings and the legal page; the saved level shows behind it. */
 export function createHomeScreen(container: HTMLElement, actions: HomeActions): HomeScreen {
   const layer = createLayer(container, 'home');
   const settings = layerButton('⚙', 'icon', actions.onSettings);
@@ -69,7 +69,11 @@ export function createHomeScreen(container: HTMLElement, actions: HomeActions): 
     return button;
   });
   modePicker.append(...modeButtons);
-  layer.append(settings, layerTitle(texts.home.title), coins, play, modePicker, layerButton(texts.home.shop, 'secondary', actions.onShop));
+  const legal = document.createElement('a');
+  legal.className = 'home-legal';
+  legal.href = `${import.meta.env.BASE_URL}legal.html`;
+  legal.textContent = texts.home.legal;
+  layer.append(settings, layerTitle(texts.home.title), coins, play, modePicker, layerButton(texts.home.shop, 'secondary', actions.onShop), legal);
 
   function render(save: SaveData): void {
     const display = homeDisplay(save);

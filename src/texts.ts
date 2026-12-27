@@ -41,6 +41,7 @@ export const texts = {
     mode: 'Modo de juego',
     shop: 'Tienda',
     settings: 'Ajustes',
+    legal: 'Privacidad y aviso legal',
   },
   pause: {
     title: 'Pausa',
