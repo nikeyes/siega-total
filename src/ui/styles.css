@@ -527,6 +527,8 @@ body,
 /* Two halves of one pill: the chosen mode filled in, the other dimmed. */
 .home-mode {
   display: flex;
+  /* Its hidden overflow would let a short screen squash it instead of scrolling. */
+  flex-shrink: 0;
   min-width: 200px;
   border: 4px solid var(--hud-ink);
   border-radius: 20px;
@@ -559,6 +561,13 @@ body,
   position: absolute;
   top: max(16px, env(safe-area-inset-top));
   right: 16px;
+}
+
+.home-legal {
+  padding: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .settings-switch {
